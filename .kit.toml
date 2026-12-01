@@ -16,6 +16,6 @@ exclude = ["tests/"]
 
 [audit]
 # Standard library only at run time; the dev tools are pinned in requirements-dev.txt and
-# scanned at every push (./verify.sh makes the .venv the scanner runs from).
-commands = [{ command = ".venv/bin/pip-audit -r requirements-dev.txt -f json --progress-spinner off", scope = "dev" }]
+# scanned at every push (pip-audit from Homebrew on PATH).
+commands = [{ command = "pip-audit -r requirements-dev.txt -f json --progress-spinner off", scope = "dev" }]
 push = true
