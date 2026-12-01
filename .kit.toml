@@ -19,3 +19,7 @@ exclude = ["tests/"]
 # scanned at every push (pip-audit from Homebrew on PATH).
 commands = [{ command = "pip-audit -r requirements-dev.txt -f json --progress-spinner off", scope = "dev" }]
 push = true
+
+[epic-close]
+# Build output the verifier and Python leave in an epic worktree; deleted with the worktree.
+disposable = [".coverage", ".venv/", "coverage.json", "__pycache__/"]
