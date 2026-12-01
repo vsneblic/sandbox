@@ -22,4 +22,4 @@ push = true
 
 [epic-close]
 # Build output the verifier and Python leave in an epic worktree; deleted with the worktree.
-disposable = [".coverage", ".venv/", "coverage.json", "__pycache__/"]
+disposable = [".coverage", ".venv/", "coverage.json", "tests/__pycache__/", "wordfreq/__pycache__/"]
