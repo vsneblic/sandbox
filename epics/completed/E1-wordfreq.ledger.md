@@ -1,3 +1,5 @@
+> Archived. Not current state. Current facts: none recorded in this repository
+
 # wordfreq: word-frequency command line tool
 
 - **Epic:** `E1-wordfreq`

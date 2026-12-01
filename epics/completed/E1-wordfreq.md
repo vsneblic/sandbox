@@ -1,3 +1,5 @@
+> Archived. Not current state. Current facts: none recorded in this repository
+
 # wordfreq: word-frequency command line tool
 
 The prose half of [`E1-wordfreq.ledger.md`](E1-wordfreq.ledger.md): the ledger holds every table, this file the reasoning.
