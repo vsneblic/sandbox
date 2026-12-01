@@ -37,23 +37,23 @@ not applicable
 ## Milestones
 
 - [x] Baseline and process checkpoint (task file, slice `active`, pushed)
-- [ ] Core module: tokenize, count, order, output format
-- [ ] Tests for counting/ordering, tokenization, --top and default
+- [x] Core module: tokenize, count, order, output format
+- [x] Tests for counting/ordering, tokenization, --top and default
 - [ ] Validation and completion (verify.sh in pre-push, ledger, close)
 
 ## Current checkpoint
 
-- **Last action:** task file created; slice E1-S-1 marked `active`.
-- **Last evidence:** none yet; implementation about to start from baseline `7943978`.
-- **Dirty files:** none (task files committed and pushed).
-- **Exact next action:** write `wordfreq/__init__.py` and `wordfreq/__main__.py`, then the tests.
+- **Last action:** implemented `wordfreq/` and `tests/test_wordfreq.py`; 11 tests pass locally.
+- **Last evidence:** `python3 -m unittest discover -s tests -t . -v` → Ran 11 tests, OK (0.003s).
+- **Dirty files:** wordfreq/__init__.py, wordfreq/__main__.py, tests/test_wordfreq.py, tests/__init__.py, this task file and its evidence sibling.
+- **Exact next action:** commit with explicit pathspecs and push; read the pre-push's verify output.
 - **Review brief (when human review is next):** the review of the epic's last slice (E1-S-2) covers the batch; any brief goes there.
 
 ## Task health
 
 - **Opened:** `2026-11-30`
 - **Blocked since:** `not blocked`
-- **Checkpoints so far:** 1
+- **Checkpoints so far:** 2
 - **Bounds:** within bounds (about 8 checkpoints, ~200 lines, ~5 agent-days).
 
 ## Evidence and decision log
