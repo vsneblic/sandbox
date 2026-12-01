@@ -36,24 +36,24 @@ not applicable
 ## Milestones
 
 - [x] Baseline and process checkpoint (task file, slice `active`, pushed)
-- [ ] stdin when no FILE; interim parser.error removed
-- [ ] Unreadable file: one stderr line naming it, exit 2
-- [ ] --top positivity check (0, negative, non-integer usage error)
+- [x] stdin when no FILE; interim parser.error removed
+- [x] Unreadable file: one stderr line naming it, exit 2
+- [x] --top positivity check (0, negative, non-integer usage error)
 - [ ] Validation and completion (verify.sh in pre-push, ledger, review, close)
 
 ## Current checkpoint
 
-- **Last action:** task file created; slice E1-S-2 marked `active`.
-- **Last evidence:** none yet; implementation starts from baseline `8a701e2`.
-- **Dirty files:** none (task files committed and pushed).
-- **Exact next action:** rework main() for stdin, error paths and --top validation; update the tests.
+- **Last action:** main() reworked (stdin default, OSError path, --top positivity); 17 tests pass; CLI smoke-checked with a pipe and a missing file.
+- **Last evidence:** `python3 -m unittest discover -s tests -t .` → Ran 17 tests, OK; `printf ... | python3 -m wordfreq --top 2` → correct output, exit 0; missing file → one stderr line, exit 2.
+- **Dirty files:** wordfreq/__init__.py, tests/test_wordfreq.py, this task file and its evidence sibling.
+- **Exact next action:** commit with explicit pathspecs and push; read the pre-push's verify output.
 - **Review brief (when human review is next):** this is the epic's last slice, so the review ends here; a Review brief is written if review items are raised — none is expected for a CLI with no deployment environment declared.
 
 ## Task health
 
 - **Opened:** `2026-11-30`
 - **Blocked since:** `not blocked`
-- **Checkpoints so far:** 1
+- **Checkpoints so far:** 2
 - **Bounds:** within bounds (about 8 checkpoints, ~200 lines, ~5 agent-days).
 
 ## Evidence and decision log

@@ -9,8 +9,9 @@ import sys
 import tempfile
 import unittest
 from collections import Counter
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 from wordfreq import count_texts, main, top_lines, tokenize
 
@@ -79,9 +80,48 @@ class MainTest(unittest.TestCase):
             out = self._run_main(path)
         self.assertEqual(len(out.splitlines()), 10)
 
-    def test_no_files_is_a_usage_error_exit_2(self):
-        with self.assertRaises(SystemExit) as ctx:
+    def test_no_files_reads_standard_input(self):
+        out = io.StringIO()
+        with mock.patch("sys.stdin", io.StringIO("dog dog cat\n")), redirect_stdout(out):
+            self.assertEqual(main([]), 0)
+        self.assertEqual(out.getvalue(), "2 dog\n1 cat\n")
+
+    def test_stdin_matches_file_counting_and_ordering(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "words.txt")
+            Path(path).write_text("b b a a a c\n", encoding="utf-8")
+            out_file = io.StringIO()
+            with redirect_stdout(out_file):
+                main([path])
+        out_stdin = io.StringIO()
+        with mock.patch("sys.stdin", io.StringIO("b b a a a c\n")), redirect_stdout(out_stdin):
             main([])
+        self.assertEqual(out_stdin.getvalue(), out_file.getvalue())
+
+    def test_unreadable_file_one_stderr_line_exit_2(self):
+        missing = os.path.join(
+            tempfile.mkdtemp(), "no-such-file.txt"
+        )
+        err = io.StringIO()
+        with redirect_stderr(err):
+            self.assertEqual(main([missing]), 2)
+        lines = err.getvalue().splitlines()
+        self.assertEqual(len(lines), 1)
+        self.assertIn(missing, lines[0])
+
+    def test_top_zero_is_a_usage_error_exit_2(self):
+        with self.assertRaises(SystemExit) as ctx:
+            main(["--top", "0"])
+        self.assertEqual(ctx.exception.code, 2)
+
+    def test_top_negative_is_a_usage_error_exit_2(self):
+        with self.assertRaises(SystemExit) as ctx:
+            main(["--top", "-1"])
+        self.assertEqual(ctx.exception.code, 2)
+
+    def test_top_not_an_integer_is_a_usage_error_exit_2(self):
+        with self.assertRaises(SystemExit) as ctx:
+            main(["--top", "abc"])
         self.assertEqual(ctx.exception.code, 2)
 
     def test_module_entry_point(self):
