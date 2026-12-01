@@ -1,5 +1,6 @@
 ai-conversations/
 .venv/
+.worktrees/
 .coverage
 coverage.json
 __pycache__/
