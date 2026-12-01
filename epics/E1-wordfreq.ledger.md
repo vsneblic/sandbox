@@ -2,7 +2,7 @@
 
 - **Epic:** `E1-wordfreq`
 - **Prose:** [`E1-wordfreq.md`](E1-wordfreq.md)
-- **Status:** `in progress` (scoped 2026-11-30; the household's word the same day: the scoping conversation is closed, E1-R-1 to E1-R-3 and the prose half are the whole scope — cut the slices and run)
+- **Status:** `done` (both slices closed, the deep review raised nothing needing work, no review item open)
 - **Next slice:** none: code complete, every slice is done or dropped
 - **Blocked on:** none
 - **Depends on:** none recorded
