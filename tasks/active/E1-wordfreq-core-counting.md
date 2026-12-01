@@ -39,21 +39,21 @@ not applicable
 - [x] Baseline and process checkpoint (task file, slice `active`, pushed)
 - [x] Core module: tokenize, count, order, output format
 - [x] Tests for counting/ordering, tokenization, --top and default
-- [ ] Validation and completion (verify.sh in pre-push, ledger, close)
+- [x] Validation and completion (verify.sh in pre-push, ledger, close)
 
 ## Current checkpoint
 
-- **Last action:** implemented `wordfreq/` and `tests/test_wordfreq.py`; 11 tests pass locally.
-- **Last evidence:** `python3 -m unittest discover -s tests -t . -v` → Ran 11 tests, OK (0.003s).
-- **Dirty files:** wordfreq/__init__.py, wordfreq/__main__.py, tests/test_wordfreq.py, tests/__init__.py, this task file and its evidence sibling.
-- **Exact next action:** commit with explicit pathspecs and push; read the pre-push's verify output.
+- **Last action:** implementation pushed (3ab4224); Completion filled; slice ready for `kit slice-assess`.
+- **Last evidence:** pre-push green: 12 tests OK, `coverage: PASS - changed statements 43/43`, push ref `f4e1442..3ab4224 HEAD -> trunk`.
+- **Dirty files:** none.
+- **Exact next action:** run `kit slice-assess --slice E1-S-1 --base 7943978`; expect `ready-to-close` (review is batched to the epic's last slice).
 - **Review brief (when human review is next):** the review of the epic's last slice (E1-S-2) covers the batch; any brief goes there.
 
 ## Task health
 
 - **Opened:** `2026-11-30`
 - **Blocked since:** `not blocked`
-- **Checkpoints so far:** 2
+- **Checkpoints so far:** 3
 - **Bounds:** within bounds (about 8 checkpoints, ~200 lines, ~5 agent-days).
 
 ## Evidence and decision log
@@ -62,4 +62,10 @@ In the sibling `E1-wordfreq-core-counting.evidence.md`.
 
 ## Completion
 
-Not yet.
+Delivered `wordfreq/__init__.py` (tokenize, count_texts, top_lines, main),
+`wordfreq/__main__.py` (shim), `tests/test_wordfreq.py` (12 tests),
+`tests/__init__.py`. Final gate: pre-push green on push `3ab4224` —
+12 tests OK, `coverage: PASS - changed statements 43/43`. Every E1-S-1
+criterion proved: counting/ordering across files (test_two_files_counted_
+together), tokenization (TokenizeTest), --top and default (TopLinesTest,
+MainTest), verify.sh under coverage. No follow-ups raised. E1-R-1 marked met.
