@@ -65,7 +65,9 @@ In the sibling `E1-wordfreq-stdin-errors.evidence.md`.
 Delivered: `wordfreq/__init__.py` main() now reads standard input when no
 FILE is given, prints one stderr line naming an unreadable file and exits 2,
 and rejects a non-positive `--top` as a usage error (exit 2). 17 tests in
-`tests/test_wordfreq.py`. Final gate: pre-push green on push `8a77dd4` —
+`tests/test_wordfreq.py` at the slice's gate on push `8a77dd4`; review
+round 1 then deleted one redundant test, leaving 16. Final gate: pre-push
+green on push `8a77dd4` —
 17 tests OK, `coverage: PASS - changed statements 19/19`. Every E1-S-2
 criterion proved (stdin parity with file counting; unreadable-file one-line
 stderr exit 2; --top 0/-1/abc usage errors; verify.sh under coverage).

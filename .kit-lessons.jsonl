@@ -1,1 +1,2 @@
 {"at":"2026-12-01T06:38:02Z","event":"raised","id":"L-1-22b3","owner":"local","epic":"E1","text":"A new tests/ directory needs tests/__init__.py: unittest discovery refuses a start directory that is not importable (Python 3.15), and the failure names nothing about it."}
+{"at":"2026-12-01T07:01:44Z","event":"resolved","id":"L-1-22b3","note":"doc: AGENTS.md tests line now requires tests/__init__.py (unittest discovery, Python 3.15)"}

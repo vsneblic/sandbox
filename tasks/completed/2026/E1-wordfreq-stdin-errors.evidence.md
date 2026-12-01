@@ -25,3 +25,4 @@ wall clock 9m41s (open); active 9m41s; idle after an end 0.00s; hand-back tokens
 * tokens: the whole run of the subagent that handed back as this phase ended, which may span earlier phases (an implementer's covers orient to push); not this phase's own cost
 hand-back tokens given to this close: missing (no --tokens given; not zero)
 ```
+- 2026-12-01 — Deep review (one fresh reviewer, range 8048192..2318900): one low finding, stale unqualified test count in the archived task record — fixed by qualifying it (17 at the gate on 8a77dd4, 16 after review round 1's deletion). Everything else clean (docs drift, suite health, dependencies, usage/time). Lesson L-1-22b3 triaged: lasting knowledge, resolved into AGENTS.md tests line.
