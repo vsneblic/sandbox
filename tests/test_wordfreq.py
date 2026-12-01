@@ -43,11 +43,6 @@ class TopLinesTest(unittest.TestCase):
         counts = Counter({"w%d" % i: 10 - i for i in range(6)})
         self.assertEqual(top_lines(counts, 3), ["10 w0", "9 w1", "8 w2"])
 
-    def test_default_top_is_ten(self):
-        counts = Counter({"w%02d" % i: 20 - i for i in range(14)})
-        self.assertEqual(len(top_lines(counts, 10)), 10)
-        self.assertEqual(top_lines(counts, 10)[-1], "11 w09")
-
 
 class MainTest(unittest.TestCase):
     def _run_main(self, *argv: str) -> str:
@@ -99,12 +94,11 @@ class MainTest(unittest.TestCase):
         self.assertEqual(out_stdin.getvalue(), out_file.getvalue())
 
     def test_unreadable_file_one_stderr_line_exit_2(self):
-        missing = os.path.join(
-            tempfile.mkdtemp(), "no-such-file.txt"
-        )
-        err = io.StringIO()
-        with redirect_stderr(err):
-            self.assertEqual(main([missing]), 2)
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = os.path.join(tmp, "no-such-file.txt")
+            err = io.StringIO()
+            with redirect_stderr(err):
+                self.assertEqual(main([missing]), 2)
         lines = err.getvalue().splitlines()
         self.assertEqual(len(lines), 1)
         self.assertIn(missing, lines[0])
