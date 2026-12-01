@@ -39,21 +39,21 @@ not applicable
 - [x] stdin when no FILE; interim parser.error removed
 - [x] Unreadable file: one stderr line naming it, exit 2
 - [x] --top positivity check (0, negative, non-integer usage error)
-- [ ] Validation and completion (verify.sh in pre-push, ledger, review, close)
+- [x] Validation and completion (verify.sh in pre-push, ledger, review, close)
 
 ## Current checkpoint
 
-- **Last action:** main() reworked (stdin default, OSError path, --top positivity); 17 tests pass; CLI smoke-checked with a pipe and a missing file.
-- **Last evidence:** `python3 -m unittest discover -s tests -t .` → Ran 17 tests, OK; `printf ... | python3 -m wordfreq --top 2` → correct output, exit 0; missing file → one stderr line, exit 2.
-- **Dirty files:** wordfreq/__init__.py, tests/test_wordfreq.py, this task file and its evidence sibling.
-- **Exact next action:** commit with explicit pathspecs and push; read the pre-push's verify output.
+- **Last action:** implementation pushed (8a77dd4); Completion filled; slice ready for `kit slice-assess` (the epic's last slice: a review is due).
+- **Last evidence:** pre-push green: 17 tests OK, `coverage: PASS - changed statements 19/19`, push ref `b03ac74..8a77dd4 HEAD -> trunk`.
+- **Dirty files:** none.
+- **Exact next action:** `kit slice-assess --slice E1-S-2 --base 8a701e2`; expect `review-due`, then run the review loop.
 - **Review brief (when human review is next):** this is the epic's last slice, so the review ends here; a Review brief is written if review items are raised — none is expected for a CLI with no deployment environment declared.
 
 ## Task health
 
 - **Opened:** `2026-11-30`
 - **Blocked since:** `not blocked`
-- **Checkpoints so far:** 2
+- **Checkpoints so far:** 3
 - **Bounds:** within bounds (about 8 checkpoints, ~200 lines, ~5 agent-days).
 
 ## Evidence and decision log
@@ -62,4 +62,11 @@ In the sibling `E1-wordfreq-stdin-errors.evidence.md`.
 
 ## Completion
 
-Not yet.
+Delivered: `wordfreq/__init__.py` main() now reads standard input when no
+FILE is given, prints one stderr line naming an unreadable file and exits 2,
+and rejects a non-positive `--top` as a usage error (exit 2). 17 tests in
+`tests/test_wordfreq.py`. Final gate: pre-push green on push `8a77dd4` —
+17 tests OK, `coverage: PASS - changed statements 19/19`. Every E1-S-2
+criterion proved (stdin parity with file counting; unreadable-file one-line
+stderr exit 2; --top 0/-1/abc usage errors; verify.sh under coverage).
+No follow-ups raised. E1-R-2 and E1-R-3 marked met.
