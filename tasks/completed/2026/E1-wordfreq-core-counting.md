@@ -1,7 +1,7 @@
 # wordfreq: core counting and output
 
 - **ID:** `E1-wordfreq-core-counting`
-- **Status:** `active`
+- **Status:** `done`
 - **Epic:** `E1-wordfreq`
 - **Slice:** `E1-S-1`
 - **Requirements:** `E1-R-1, E1-R-3`
@@ -46,7 +46,7 @@ not applicable
 - **Last action:** implementation pushed (3ab4224); Completion filled; slice ready for `kit slice-assess`.
 - **Last evidence:** pre-push green: 12 tests OK, `coverage: PASS - changed statements 43/43`, push ref `f4e1442..3ab4224 HEAD -> trunk`.
 - **Dirty files:** none.
-- **Exact next action:** run `kit slice-assess --slice E1-S-1 --base 7943978`; expect `ready-to-close` (review is batched to the epic's last slice).
+- **Exact next action:** none: the slice is closed and this task is archived; nothing is left to do.
 - **Review brief (when human review is next):** the review of the epic's last slice (E1-S-2) covers the batch; any brief goes there.
 
 ## Task health
