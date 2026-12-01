@@ -1,0 +1,5 @@
+ai-conversations/
+.venv/
+.coverage
+coverage.json
+__pycache__/

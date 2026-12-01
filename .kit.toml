@@ -1,0 +1,18 @@
+# project-kit: where this repository keeps its delivery records (see the kit's README).
+[epics]
+dirs = ["epics"]                    # every epic directory, repository-relative
+archive = "completed"               # the subdirectory of each for finished epics
+
+[tasks]
+active = "tasks/active"             # active task files; their Review briefs are checked
+
+[requirements]
+id_patterns = ["E[0-9]+-R-[0-9]+"]  # what a requirement id may look like
+citation_globs = ["*.md"]           # tracked files whose `REQ: <id>` citations must resolve
+
+[coverage]
+languages = ["python"]
+exclude = ["tests/"]
+
+[audit]
+no_dependencies = "Standard library only at run time; coverage.py, the only dev tool, is pinned in requirements-dev.txt."

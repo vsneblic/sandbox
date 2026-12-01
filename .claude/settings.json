@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "project-kit@project-kit": true
+  }
+}
