@@ -1,7 +1,7 @@
 # wordfreq: stdin input and error handling
 
 - **ID:** `E1-wordfreq-stdin-errors`
-- **Status:** `active`
+- **Status:** `done`
 - **Epic:** `E1-wordfreq`
 - **Slice:** `E1-S-2`
 - **Requirements:** `E1-R-2, E1-R-3`
@@ -46,7 +46,7 @@ not applicable
 - **Last action:** implementation pushed (8a77dd4); Completion filled; slice ready for `kit slice-assess` (the epic's last slice: a review is due).
 - **Last evidence:** pre-push green: 17 tests OK, `coverage: PASS - changed statements 19/19`, push ref `b03ac74..8a77dd4 HEAD -> trunk`.
 - **Dirty files:** none.
-- **Exact next action:** `kit slice-assess --slice E1-S-2 --base 8a701e2`; expect `review-due`, then run the review loop.
+- **Exact next action:** none: the slice is closed and this task is archived; nothing is left to do.
 - **Review brief (when human review is next):** this is the epic's last slice, so the review ends here; a Review brief is written if review items are raised — none is expected for a CLI with no deployment environment declared.
 
 ## Task health
