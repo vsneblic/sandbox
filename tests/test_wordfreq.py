@@ -79,6 +79,11 @@ class MainTest(unittest.TestCase):
             out = self._run_main(path)
         self.assertEqual(len(out.splitlines()), 10)
 
+    def test_no_files_is_a_usage_error_exit_2(self):
+        with self.assertRaises(SystemExit) as ctx:
+            main([])
+        self.assertEqual(ctx.exception.code, 2)
+
     def test_module_entry_point(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = os.path.join(tmp, "words.txt")
